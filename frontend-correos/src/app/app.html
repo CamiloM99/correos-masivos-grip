@@ -1,0 +1,25 @@
+<a class="saltar-contenido" href="#contenido-principal">Saltar al contenido principal</a>
+
+<header class="encabezado" role="banner">
+  <div class="encabezado__contenedor">
+    <div class="encabezado__marca">
+      <span class="encabezado__logo" aria-hidden="true">✉</span>
+      <div class="encabezado__textos">
+        <h1 class="encabezado__titulo">Correos Masivos SENA</h1>
+        <p class="encabezado__subtitulo">Sistema de envío de correos institucionales</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="contenido-principal" class="contenido" role="main">
+  <div class="contenido__contenedor">
+    <router-outlet />
+  </div>
+</main>
+
+<footer class="pie" role="contentinfo">
+  <div class="pie__contenedor">
+    <p class="pie__texto">© {{ anioActual }} SENA — Todos los derechos reservados.</p>
+  </div>
+</footer>

@@ -1,0 +1,98 @@
+<section class="formulario" aria-labelledby="titulo-formulario">
+  <header class="formulario__encabezado">
+    <h2 id="titulo-formulario" class="formulario__titulo">Enviar correo</h2>
+    <p class="formulario__ayuda">
+      Completa los campos para enviar un correo a través del sistema.
+    </p>
+  </header>
+
+  @if (exito()) {
+    <div
+      class="formulario__mensaje formulario__mensaje--exito"
+      role="alert"
+      aria-live="polite"
+    >
+      {{ exito() }}
+    </div>
+  }
+
+  @if (error()) {
+    <div
+      class="formulario__mensaje formulario__mensaje--error"
+      role="alert"
+      aria-live="assertive"
+    >
+      {{ error() }}
+    </div>
+  }
+
+  <form (ngSubmit)="enviar()" novalidate>
+    <div class="formulario__campo">
+      <label class="formulario__etiqueta" for="destinatario">Destinatario</label>
+      <input
+        id="destinatario"
+        name="destinatario"
+        type="email"
+        class="formulario__entrada"
+        placeholder="ejemplo@correo.com"
+        autocomplete="email"
+        required
+        [ngModel]="emailData().destinatario"
+        (ngModelChange)="actualizarDestinatario($event)"
+        [disabled]="cargando()"
+      />
+    </div>
+
+    <div class="formulario__campo">
+      <label class="formulario__etiqueta" for="asunto">Asunto</label>
+      <input
+        id="asunto"
+        name="asunto"
+        type="text"
+        class="formulario__entrada"
+        placeholder="Asunto del mensaje"
+        autocomplete="off"
+        required
+        [ngModel]="emailData().asunto"
+        (ngModelChange)="actualizarAsunto($event)"
+        [disabled]="cargando()"
+      />
+    </div>
+
+    <div class="formulario__campo">
+      <label class="formulario__etiqueta" for="mensaje">Mensaje</label>
+      <textarea
+        id="mensaje"
+        name="mensaje"
+        class="formulario__area"
+        rows="5"
+        placeholder="Escribe tu mensaje aquí..."
+        required
+        [ngModel]="emailData().mensaje"
+        (ngModelChange)="actualizarMensaje($event)"
+        [disabled]="cargando()"
+      ></textarea>
+    </div>
+
+    <div class="formulario__acciones">
+      @if (!enviado()) {
+        <button
+          type="submit"
+          class="formulario__boton"
+          [disabled]="cargando() || !formularioValido()"
+          [attr.aria-busy]="cargando()"
+        >
+          {{ cargando() ? 'Enviando…' : 'Enviar correo' }}
+        </button>
+      } @else {
+        <button
+          type="button"
+          class="formulario__boton"
+          (click)="reiniciar()"
+        >
+          Enviar otro correo
+        </button>
+      }
+    </div>
+  </form>
+</section>

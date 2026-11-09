@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: correos
+
+worker:
+  url: "https://proud-boat-f659.jcm2015a.workers.dev"
+  token: "sena-2026-clave"

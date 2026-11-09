@@ -1,0 +1,18 @@
+services:
+  backend:
+    build: ./correos
+    ports:
+      - "8080:8080"
+    environment:
+      WORKER_URL: https://proud-boat-f659.jcm2015a.workers.dev
+      WORKER_TOKEN: sena-2026-clave
+    dns:
+      - 1.1.1.1
+      - 8.8.8.8
+
+  frontend:
+    build: ./frontend-correos
+    ports:
+      - "4200:80"
+    depends_on:
+      - backend
