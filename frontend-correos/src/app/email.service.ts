@@ -9,7 +9,7 @@ import { EmailRequest } from './interfaces';
 export class EmailService {
   private readonly http: HttpClient = inject(HttpClient);
 
-  private readonly apiUrl: string = 'http://localhost:8080/api/email/enviar';
+  private readonly apiUrl: string = 'correos-masivos-grip.railway.internal';
 
   private readonly timeoutMs: number = 15000;
 
