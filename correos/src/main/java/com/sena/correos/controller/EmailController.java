@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/api/email")
-@CrossOrigin(origins = "http://localhost:4200") // Habilita la conexión con Angular
+@CrossOrigin(origins = "*") // Habilita la conexión con Angular
 public class EmailController {
 
     private final EmailService emailService;
